@@ -14,13 +14,11 @@ function BoardingSequence() {
         { bookingID: 130, seats: ['A20', 'B19'] },
         { bookingID: 110, seats: ['C5', 'D5'] }
     ];
-
     const handleFileChange = (e) => {
         setFile(e.target.files[0]);
         setError('');
         setSequence([]);
     };
-
     const handleUpload = async () => {
         if (!file) {
             setError('Please select a CSV file.');
@@ -38,7 +36,6 @@ function BoardingSequence() {
             setSequence([]);
         }
     };
-
     const handleJsonSubmit = async () => {
         setError('');
         setSequence([]);
@@ -47,7 +44,6 @@ function BoardingSequence() {
             setError('Please provide JSON input.');
             return;
         }
-
         try {
             const parsed = JSON.parse(jsonInput);
             const bookings = Array.isArray(parsed) ? parsed : parsed.bookings;
@@ -56,15 +52,12 @@ function BoardingSequence() {
                 setError('JSON must be an array or object with a "bookings" array.');
                 return;
             }
-
             const res = await generateBoardingSequenceJson(bookings);
             setSequence(res.sequence || []);
         } catch (err) {
             setError('Invalid JSON input. Please check the syntax.');
         }
     };
-
-
     return (
         <div className="bs-container">
             <div className="bs-layout">
@@ -78,7 +71,6 @@ function BoardingSequence() {
                             <input type="file" accept=".csv" onChange={handleFileChange} />
                             <button className="bs-button" onClick={handleUpload}>Generate Sequence (CSV)</button>
                         </div>
-
                         <div style={{ flex: 1 }}>
                             <p>Or paste JSON bookings (array or {'{"bookings": [...]}'}):</p>
                             <textarea
@@ -106,7 +98,6 @@ function BoardingSequence() {
                     {error && <div className="bs-error">{error}</div>}
                     <div className="bs-meta">Upload a CSV or paste JSON to compute the boarding order. Use the sample file for a quick demo.</div>
                 </div>
-
                 <div className="bs-results-panel">
                     {sequence.length > 0 && (
                         <>
